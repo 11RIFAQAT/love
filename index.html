@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifaqat & Nabiha — Wedding Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff0f3 0%, #ffe4ec 30%, #ffd6e7 60%, #ffcce0 100%);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .petals-bg {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .top-dec {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 15px;
+    color: #c2607c; letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 10px;
+    opacity: 0; animation: fadeUp 1s ease 0.2s forwards;
+  }
+
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 72px);
+    color: #7a1f3d; text-align: center; line-height: 1.15;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 18px;
+    flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp 1s ease 0.4s forwards;
+  }
+
+  .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(50px, 9vw, 90px);
+    color: #e8749a; line-height: 1; font-style: italic;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: #b05070; font-style: italic;
+    margin-bottom: 36px; letter-spacing: 1px;
+    opacity: 0; animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  /* ─── PHOTO FRAMES ─── */
+  .photos-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .photo-wrap {
+    width: 160px; height: 190px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 30px rgba(180,60,100,0.18);
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+
+  .photo-wrap.left  { transform: rotate(-4deg) translateX(18px); z-index: 1; }
+  .photo-wrap.right { transform: rotate(4deg)  translateX(-18px); z-index: 1; }
+  .photo-wrap.left:hover  { transform: rotate(-1deg) translateX(6px)  scale(1.04); z-index: 3; }
+  .photo-wrap.right:hover { transform: rotate(1deg)  translateX(-6px) scale(1.04); z-index: 3; }
+
+  .photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+
+  /* Fallback shown when no image is set */
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+
+  .photo-placeholder .initial {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px; color: #fff;
+    text-shadow: 0 2px 12px rgba(180,60,100,0.3);
+    line-height: 1;
+  }
+
+  .photo-placeholder .name-lbl {
+    font-size: 13px; color: rgba(255,255,255,0.9);
+    margin-top: 6px; letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Lato', sans-serif; font-weight: 300;
+  }
+
+  /* ─── HEART ─── */
+  .heart-mid {
+    z-index: 2; display: flex; flex-direction: column;
+    align-items: center; animation: heartbeat 1.4s ease infinite;
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1);    }
+    14%      { transform: scale(1.18); }
+    28%      { transform: scale(1);    }
+    42%      { transform: scale(1.12); }
+    56%      { transform: scale(1);    }
+  }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-section {
+    text-align: center; width: 100%; max-width: 720px;
+    opacity: 0; animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .until-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; color: #b05070; font-style: italic;
+    letter-spacing: 2px; margin-bottom: 24px;
+  }
+
+  .countdown-grid {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 14px; margin-bottom: 28px;
+  }
+
+  .cd-unit {
+    background: rgba(255,255,255,0.72);
+    border: 1.5px solid rgba(220,110,145,0.25);
+    border-radius: 20px; padding: 18px 22px 14px;
+    min-width: 100px; backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(200,80,120,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+
+  .cd-unit::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #ffaac8, #e87aaa, #ffaac8);
+  }
+
+  .cd-unit:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(200,80,120,0.2); }
+
+  .cd-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; color: #9a2050; line-height: 1;
+    font-weight: 700; display: block;
+  }
+
+  .cd-label {
+    display: block; font-family: 'Lato', sans-serif;
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: #c2607c; margin-top: 8px;
+  }
+
+  .wedding-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: #7a1f3d; letter-spacing: 2px; margin-top: 12px;
+  }
+  .wedding-date span { font-style: italic; color: #c2426b; }
+
+  /* ─── DECORATIONS ─── */
+  .rose-divider {
+    display: flex; align-items: center; gap: 12px; margin: 18px 0;
+    opacity: 0; animation: fadeUp 1s ease 1.6s forwards;
+  }
+  .rose-line       { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, #e8749a); }
+  .rose-line.right { background: linear-gradient(90deg, #e8749a, transparent); }
+
+  .verse {
+    margin-top: 4px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 16px; color: #b05070; text-align: center;
+    max-width: 420px; line-height: 1.8;
+    opacity: 0; animation: fadeUp 1s ease 1.4s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+
+  .number-flip { animation: numFlip 0.35s ease; }
+  @keyframes numFlip {
+    0%   { transform: translateY(-8px); opacity: 0.3; }
+    100% { transform: translateY(0);    opacity: 1;   }
+  }
+
+  .float-heart {
+    position: fixed; pointer-events: none;
+    animation: floatUp 4s ease forwards; z-index: 999;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 0.9; transform: translateY(0)      scale(1);   }
+    100% { opacity: 0;   transform: translateY(-200px) scale(0.3); }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petals"></div>
+
+<div class="container">
+
+  <div class="top-dec">✦ A Love Story ✦</div>
+
+  <div class="main-title">
+    <span>Rifaqat</span>
+    <span class="ampersand">&</span>
+    <span>Nabiha</span>
+  </div>
+
+  <div class="subtitle">are getting married</div>
+
+  <div class="photos-row">
+
+    <!-- ═══════════════════════════════════════════
+         RIFAQAT'S PHOTO  (left frame)
+         ───────────────────────────────────────────
+         OPTION A — image file in same folder:
+           Replace  src="rifaqat.jpg"  with your actual filename.
+           Example: src="my_photo.jpg"
+
+         OPTION B — image in a subfolder:
+           Example: src="photos/rifaqat.jpg"
+
+         OPTION C — keep the placeholder initial (no photo):
+           Delete the <img> tag below and leave only the
+           <div class="photo-placeholder"> block.
+         ═══════════════════════════════════════════ -->
+    <div class="photo-wrap left">
+
+      <!-- ↓↓ CHANGE THIS src TO YOUR FILE PATH ↓↓ -->
+      <img src="20250626_144642.jpg" alt="Rifaqat"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <!-- ↑↑ If the file is not found, the placeholder below shows automatically ↑↑ -->
+
+      <div class="photo-placeholder"
+           style="display:none; background:linear-gradient(160deg,#ffd6e7,#ffaac8);">
+        <div class="initial">R</div>
+        <div class="name-lbl">Rifaqat</div>
+      </div>
+
+    </div>
+
+    <!-- ─── Beating heart in the middle ─── -->
+    <div class="heart-mid">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+        <path d="M26 44s-18-11.5-18-23a10 10 0 0 1 18-6.18A10 10 0 0 1 44 21c0 11.5-18 23-18 23z"
+              fill="#e8749a" stroke="#fff" stroke-width="2"/>
+        <path d="M18 20c0-3 2-5.5 5-6.5"
+              stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         NABIHA'S PHOTO  (right frame)
+         ───────────────────────────────────────────
+         Same rules as above — just change src="nabiha.jpg"
+         to the actual filename of Nabiha's photo.
+         ═══════════════════════════════════════════ -->
+    <div class="photo-wrap right">
+
+      <!-- ↓↓ CHANGE THIS src TO YOUR FILE PATH ↓↓ -->
+      <img src="IMG_20260113_162549_409.jpg" alt="Nabiha"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <!-- ↑↑ If the file is not found, the placeholder below shows automatically ↑↑ -->
+
+      <div class="photo-placeholder"
+           style="display:none; background:linear-gradient(160deg,#ffc2d8,#ff90bb);">
+        <div class="initial">N</div>
+        <div class="name-lbl">Nabiha</div>
+      </div>
+
+    </div>
+
+  </div><!-- /photos-row -->
+
+  <!-- ─── Countdown ─── -->
+  <div class="countdown-section">
+    <div class="until-label">✦ Until our wedding day ✦</div>
+    <div class="countdown-grid">
+      <div class="cd-unit"><span class="cd-number" id="cd-years">00</span><span class="cd-label">Years</span></div>
+      <div class="cd-unit"><span class="cd-number" id="cd-months">00</span><span class="cd-label">Months</span></div>
+      <div class="cd-unit"><span class="cd-number" id="cd-days">00</span><span class="cd-label">Days</span></div>
+      <div class="cd-unit"><span class="cd-number" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+      <div class="cd-unit"><span class="cd-number" id="cd-minutes">00</span><span class="cd-label">Minutes</span></div>
+      <div class="cd-unit"><span class="cd-number" id="cd-seconds">00</span><span class="cd-label">Seconds</span></div>
+    </div>
+    <div class="wedding-date">15 December <span>2035</span></div>
+  </div>
+
+  <div class="rose-divider">
+    <div class="rose-line"></div>
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="5" fill="#e8749a"/>
+      <ellipse cx="14" cy="7"  rx="3.5" ry="5" fill="#f4a3be" opacity="0.8"/>
+      <ellipse cx="14" cy="21" rx="3.5" ry="5" fill="#f4a3be" opacity="0.8"/>
+      <ellipse cx="7"  cy="14" rx="5" ry="3.5" fill="#f4a3be" opacity="0.8"/>
+      <ellipse cx="21" cy="14" rx="5" ry="3.5" fill="#f4a3be" opacity="0.8"/>
+    </svg>
+    <div class="rose-line right"></div>
+  </div>
+
+  <div class="verse">
+    "Every love story is beautiful,<br>but ours is my favourite."
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  /* ─── Falling petals ─── */
+  const petalsEl = document.getElementById('petals');
+  const colors   = ['#ffb3cc','#ffc8d8','#ff99bb','#ffaad0'];
+  for (let i = 0; i < 18; i++) {
+    const p    = document.createElement('div');
+    p.className = 'petal';
+    const size  = 8 + Math.random() * 14;
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px; height: ${size}px;
+      animation-duration: ${5 + Math.random() * 8}s;
+      animation-delay:    ${Math.random() * 8}s;
+      background: radial-gradient(ellipse at 40% 40%,
+        ${colors[Math.floor(Math.random() * colors.length)]}, #ff7aaa);
+    `;
+    petalsEl.appendChild(p);
+  }
+
+  /* ─── Live countdown to 15 Dec 2035 ─── */
+  const weddingDate = new Date('2035-12-15T00:00:00');
+  const pad = n => String(n).padStart(2, '0');
+  let prev  = {};
+
+  function updateCountdown() {
+    const now  = new Date();
+    if (weddingDate <= now) return;
+
+    let years  = weddingDate.getFullYear() - now.getFullYear();
+    let months = weddingDate.getMonth()    - now.getMonth();
+    let days   = weddingDate.getDate()     - now.getDate();
+
+    if (days < 0) {
+      months--;
+      days += new Date(weddingDate.getFullYear(), weddingDate.getMonth(), 0).getDate();
+    }
+    if (months < 0) { years--; months += 12; }
+
+    const base  = new Date(now);
+    base.setFullYear(base.getFullYear() + years);
+    base.setMonth(base.getMonth()       + months);
+    base.setDate(base.getDate()         + days);
+
+    const rem     = weddingDate - base;
+    const hours   = Math.floor(rem / 3_600_000);
+    const minutes = Math.floor((rem % 3_600_000) / 60_000);
+    const seconds = Math.floor((rem % 60_000)    /  1_000);
+
+    const vals = { years: pad(years), months: pad(months), days: pad(days),
+                   hours: pad(hours), minutes: pad(minutes), seconds: pad(seconds) };
+
+    for (const [k, v] of Object.entries(vals)) {
+      const el = document.getElementById('cd-' + k);
+      if (el && v !== prev[k]) {
+        el.textContent = v;
+        el.classList.remove('number-flip');
+        void el.offsetWidth;          /* force reflow so animation restarts */
+        el.classList.add('number-flip');
+        prev[k] = v;
+      }
+    }
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ─── Hearts burst on click ─── */
+  const heartColors = ['#e8749a','#ff99bb','#c2426b','#ffaac8'];
+  document.body.addEventListener('click', e => {
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.style.cssText = `
+        left:  ${e.clientX + (Math.random() - 0.5) * 50}px;
+        top:   ${e.clientY}px;
+        font-size: ${14 + Math.random() * 16}px;
+        color: ${heartColors[Math.floor(Math.random() * heartColors.length)]};
+      `;
+      h.textContent = '♥';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }
+  });
+</script>
+
+</body>
+</html>
